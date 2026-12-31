@@ -9,7 +9,9 @@
 
 using json = nlohmann::json;
 
-const char *UPDATE_FEED = "https://raw.githubusercontent.com/fardroid/Simple-LG-launcher/main/repo/apps.json";
+// this fork's own: its builds are the only ones offered
+const char *UPDATE_FEED = "https://raw.githubusercontent.com/juresyahya/lgtv-launcher/main/repo/apps.json";
+const char *UPDATE_PACKAGES = "https://github.com/juresyahya/lgtv-launcher/releases/download/";
 
 std::optional<UpdateInfo> parse_update_feed (const std::string &json_text, const std::string &app_id, bool local) {
 	json j = json::parse(json_text, nullptr, false);
@@ -23,8 +25,8 @@ std::optional<UpdateInfo> parse_update_feed (const std::string &json_text, const
 		u.url = m.value("ipkUrl", std::string());
 		if (m.contains("ipkHash") && m["ipkHash"].is_object()) u.sha256 = m["ipkHash"].value("sha256", std::string());
 		if (m.contains("ipkSize") && m["ipkSize"].is_number()) u.size = m["ipkSize"].get<long>();
-		// a package that cannot be checked is not offered
-		bool secure = u.url.rfind("https://", 0) == 0 || (local && u.url.rfind("file:///", 0) == 0);
+		// a package that cannot be checked is not offered, nor one from elsewhere (upstream's apps.json, after a merge, names upstream's)
+		bool secure = u.url.rfind(UPDATE_PACKAGES, 0) == 0 || (local && (u.url.rfind("https://", 0) == 0 || u.url.rfind("file:///", 0) == 0));
 		if (u.version.empty() || !secure || u.sha256.size() != 64) return std::nullopt;
 		return u;
 	}

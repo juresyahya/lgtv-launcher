@@ -23,7 +23,7 @@ FLAGS   := --sysroot=$(SR) -std=c++17 -O2 -flto -ffunction-sections -fdata-secti
 LIBS    := -L$(SDL)/lib -L$(SR)/usr/lib -lSDL2 -lSDL2_ttf -lGLESv2 -lcurl -lturbojpeg -lpng16 -lhelpers -lpthread -static-libstdc++ -static-libgcc -Wl,-rpath,'$$ORIGIN/lib'
 # libraries whose version on the TV differs from the SDK's go into lib/ (libhelpers, GLES, libpng and the C library are the TV's);
 # the C++ library is linked in (the TV's libstdc++ is older than the toolchain's)
-BUNDLED := libSDL2_ttf-2.0.so.0 libfreetype.so.6 libbz2.so.1 libturbojpeg.so.0 libcurl.so.4 libssl.so.1.1 libcrypto.so.1.1 libatomic.so.1
+BUNDLED := libSDL2_ttf-2.0.so.0 libfreetype.so.6 libbz2.so.1 libturbojpeg.so.0 libcurl.so.4 libssl.so.3 libcrypto.so.3 libatomic.so.1
 
 .PHONY: all package install test phone-demo clean gen FORCE
 

@@ -8,6 +8,7 @@
 #include <vector>
 
 extern const char *UPDATE_FEED;     // repo/apps.json on GitHub
+extern const char *UPDATE_PACKAGES; // where that repository's packages are: one from anywhere else is not offered
 /** How often the launcher looks, while it is on (a look that could not reach GitHub waits as long: the next day will do). */
 constexpr double UPDATE_EVERY_MS = 24 * 3600 * 1000.0;
 
@@ -23,8 +24,8 @@ std::vector<std::string> whats_new (const std::string &json_text, const std::str
 /** The address of whatsnew.json beside a feed's apps.json (empty when the feed is not named so). */
 std::string whats_new_url (const std::string &feed);
 
-/** The package of `app_id` in a Homebrew Channel repository's apps.json, or none. Its address must be https; `local` lets a
- *  file:// one through too (a test repository, named in the data folder's update-feed file). */
+/** The package of `app_id` in a Homebrew Channel repository's apps.json, or none. Its address must be under UPDATE_PACKAGES; `local` lets
+ *  any https:// or file:// one through (a test repository, named in the data folder's update-feed file). */
 std::optional<UpdateInfo> parse_update_feed (const std::string &json_text, const std::string &app_id, bool local = false);
 /** a is a later version than b (dotted numbers: 2.0.10 after 2.0.9; a missing part counts as 0). */
 bool version_newer (const std::string &a, const std::string &b);

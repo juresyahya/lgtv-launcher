@@ -1223,11 +1223,15 @@ static void updates () {
 	eq(sha256_hex(std::string(1000, 'a')), std::string("41edece42d63e8d9bf515a9ba6932e1c20cbc9f5a5d134645adb5db1b9737ea3"), "sha256 over several blocks");
 	eq(version_newer("2.0.1", "2.0.0") && version_newer("2.0.10", "2.0.9") && version_newer("2.1", "2.0.9") && version_newer("10.0.0", "9.9.9"), true, "later versions");
 	eq(version_newer("2.0.0", "2.0.0") || version_newer("2.0", "2.0.0") || version_newer("1.10.1", "2.0.0") || version_newer("2.0.0-rc", "2.0.0"), false, "not later");
-	// the web version's own repository file
-	std::string feed;
-	read_file("repo/apps.json", feed);
+	auto feed_of = [] (const std::string &url) {
+		return R"({"packages":[{"manifest":{"id":"tld.my.simplelauncher","version":"9.0.0","ipkUrl":")" + url + R"(","ipkHash":{"sha256":")" + std::string(64, '0') + R"("},"ipkSize":7}}]})";
+	};
+	const std::string feed = feed_of(std::string(UPDATE_PACKAGES) + "v9.0.0/a.ipk"), upstream = feed_of("https://github.com/fardroid/Simple-LG-launcher/releases/download/v9.0.0/a.ipk");
+	eq(std::string(UPDATE_FEED).rfind("https://raw.githubusercontent.com/juresyahya/lgtv-launcher/", 0) == 0, true, "updates are looked for in this fork");
+	eq(parse_update_feed(upstream, "tld.my.simplelauncher").has_value(), false, "upstream's package is not offered");
+	eq(parse_update_feed(upstream, "tld.my.simplelauncher", true).has_value(), true, "a test repository may name any https package");
 	auto u = parse_update_feed(feed, "tld.my.simplelauncher");
-	eq(u && !u->version.empty() && u->url.rfind("https://github.com/", 0) == 0 && u->sha256.size() == 64 && u->size > 0, true, "the repository's package read");
+	eq(u && !u->version.empty() && u->url.rfind(UPDATE_PACKAGES, 0) == 0 && u->sha256.size() == 64 && u->size > 0, true, "the repository's package read");
 	eq(parse_update_feed(feed, "other.app").has_value() || parse_update_feed("{}", "tld.my.simplelauncher").has_value() || parse_update_feed("nonsense", "x").has_value(), false, "no package, no update");
 	eq(parse_update_feed(R"({"packages":[{"manifest":{"id":"a","version":"2.0.1","ipkUrl":"http://x/a.ipk","ipkHash":{"sha256":"0000000000000000000000000000000000000000000000000000000000000000"}}}]})", "a").has_value(), false, "an address that is not https is not offered");
 	eq(parse_update_feed(R"({"packages":[{"manifest":{"id":"a","version":"2.0.1","ipkUrl":"file:///tmp/a.ipk","ipkHash":{"sha256":"0000000000000000000000000000000000000000000000000000000000000000"}}}]})", "a", true).has_value(), true, "a test repository may name a file on the TV");
