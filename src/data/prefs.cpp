@@ -271,7 +271,7 @@ std::vector<Pref> base_prefs () {
 			[] (const UserConfig &, const SystemInfo &) { return std::string(); }, false), "trash")
 	}));
 	Pref about;
-	about.id = "about"; about.tab = "home"; about.label = "Simple LG launcher"; about.kind = "info";
+	about.id = "about"; about.tab = "home"; about.label = "JuresTV"; about.kind = "info";
 	about.description = tr("A native home screen for LG TVs. github.com/fardroid/Simple-LG-launcher", "Нативный главный экран для телевизоров LG. github.com/fardroid/Simple-LG-launcher");
 	about.text = [] (const UserConfig &, const SystemInfo &info) { return info.version; };
 	Pref check = toggle("checkUpdates", "home", tr("Check for new versions", "Проверять новые версии"),

@@ -1269,7 +1269,7 @@ void show_restart () {
 
 /** What was read of it, kept; with the name of the launcher chosen in Home Chooser. */
 void take_mode (std::optional<HomeModeInfo> info) {
-	if (info && !info->chooser.empty()) info->chooser_title = info->chooser_us ? "Simple LG launcher" : running_app_title(info->chooser);
+	if (info && !info->chooser.empty()) info->chooser_title = info->chooser_us ? "JuresTV" : running_app_title(info->chooser);
 	app.home_mode = info;
 	if (!info) return;
 	app.default_home = info->mode == "default";
@@ -2686,7 +2686,7 @@ int main (int argc, char **argv) {
 	// in the middle of a frame (a dialog, a banner, the screen saver's plate) made the driver keep a buffer for them for good
 	SDL_GL_SetAttribute(SDL_GL_DEPTH_SIZE, 0);
 	SDL_GL_SetAttribute(SDL_GL_STENCIL_SIZE, 0);
-	app.win = SDL_CreateWindow("Simple launcher", SDL_WINDOWPOS_UNDEFINED, SDL_WINDOWPOS_UNDEFINED, 1920, 1080, SDL_WINDOW_FULLSCREEN | SDL_WINDOW_OPENGL);
+	app.win = SDL_CreateWindow("JuresTV", SDL_WINDOWPOS_UNDEFINED, SDL_WINDOWPOS_UNDEFINED, 1920, 1080, SDL_WINDOW_FULLSCREEN | SDL_WINDOW_OPENGL);
 	if (!app.win) { logf("window: %s", SDL_GetError()); return 1; }
 	SDL_GLContext gl = SDL_GL_CreateContext(app.win);
 	if (!gl) { logf("GL context: %s", SDL_GetError()); return 1; }

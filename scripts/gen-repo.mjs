@@ -30,7 +30,7 @@ if (basename(ipk) !== expected) {
 const data = readFileSync(ipk);
 const raw = `https://raw.githubusercontent.com/${repo}/main`;
 // the name in the Homebrew Channel's list (the TV shows the app under appinfo.json's shorter title)
-const title = 'Simple LG launcher';
+const title = 'JuresTV';
 
 const manifest = {
 	id: appinfo.id,

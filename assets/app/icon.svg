@@ -1,10 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130 130" width="400" height="400">
-	<!-- "House of tiles": a roof over a grid of apps, one of them chosen. Full-bleed square: LG Home cuts its own shape. -->
-	<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6b5cf0"/><stop offset="1" stop-color="#3a2fb0"/></linearGradient></defs>
-	<rect width="130" height="130" fill="url(#g)"/>
-	<path d="M24 62 65 28l41 34" fill="none" stroke="#F2F5F8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
-	<rect x="38" y="62" width="23" height="23" rx="6" fill="#F2F5F8"/>
-	<rect x="69" y="62" width="23" height="23" rx="6" fill="#F2F5F8" fill-opacity=".55"/>
-	<rect x="38" y="91" width="23" height="15" rx="5" fill="#F2F5F8" fill-opacity=".55"/>
-	<rect x="69" y="91" width="23" height="15" rx="5" fill="#ffc36b"/>
+	<!-- A house of frosted glass and the name, over muted slate. Full-bleed square: LG Home cuts its own shape.
+	     The name is set in fonts/inter-600.ttf (scripts/gen-app-icon.sh gives it to the page). -->
+	<defs>
+		<linearGradient id="sky" x1="0" y1="0" x2=".7" y2="1"><stop offset="0" stop-color="#6f7986"/><stop offset=".55" stop-color="#4b535f"/><stop offset="1" stop-color="#343a44"/></linearGradient>
+		<linearGradient id="glass" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".92"/><stop offset="1" stop-color="#fff" stop-opacity=".52"/></linearGradient>
+		<linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#fff" stop-opacity=".7"/></linearGradient>
+		<filter id="shade" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#12151a" flood-opacity=".35"/></filter>
+		<path id="house" fill-rule="evenodd" d="M59.2 31.4a9 9 0 0 1 11.6 0L96 52.8a11 11 0 0 1 3.9 8.4V88a12 12 0 0 1-12 12H42.1a12 12 0 0 1-12-12V61.2a11 11 0 0 1 3.9-8.4ZM60 70a6 6 0 0 0-6 6v11a6 6 0 0 0 6 6h10a6 6 0 0 0 6-6V76a6 6 0 0 0-6-6Z"/>
+	</defs>
+	<rect width="130" height="130" fill="url(#sky)"/>
+	<g transform="translate(20.8 3.3) scale(.68)">
+		<g filter="url(#shade)"><use href="#house" fill="url(#glass)"/></g>
+		<use href="#house" fill="none" stroke="url(#rim)" stroke-width="1.4"/>
+	</g>
+	<text x="65" y="101" text-anchor="middle" font-family="Inter, sans-serif" font-weight="600" font-size="22" letter-spacing="-.3" fill="#fff" fill-opacity=".94">JuresTV</text>
 </svg>

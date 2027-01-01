@@ -69,7 +69,7 @@ $(OUT)/$(APP): $(OBJS)
 package: $(OUT)/$(APP) assets/glyphs/house.png
 	cp -L $(SDL)/lib/libSDL2-2.0.so.0 $(OUT)/lib/
 	for l in $(BUNDLED); do cp -L $(SR)/usr/lib/$$l $(OUT)/lib/ 2>/dev/null || cp -L $(SR)/lib/$$l $(OUT)/lib/; done
-	node -e "const a=require('./appinfo.json'); if ('$(ID)'!=='$(WEB_ID)') { a.title='Simple launcher (' + '$(ID)'.split('.').pop() + ')'; a.appDescription='A test build of Simple LG launcher.'; } \
+	node -e "const a=require('./appinfo.json'); if ('$(ID)'!=='$(WEB_ID)') { a.title='JuresTV (' + '$(ID)'.split('.').pop() + ')'; a.appDescription='A test build of Simple LG launcher.'; } \
 		a.id='$(ID)'; require('fs').writeFileSync('$(OUT)/appinfo.json', JSON.stringify(a, null, 2) + '\n')"
 	rm -rf $(OUT)/tools && sh scripts/gen-tools.sh $(ID) $(OUT)/tools
 	cp assets/app/icon.png assets/app/largeIcon.png $(OUT)/

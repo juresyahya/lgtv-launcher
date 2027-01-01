@@ -1,13 +1,18 @@
 #!/bin/sh
-# The app's icon from assets/app/icon.svg (the Chrome on this Mac draws it): 400 px (LG's store size), and the package's
-# icon.png 80 x 80 and largeIcon.png 130 x 130 (webOS: the two are the same picture in two sizes). Run: sh scripts/gen-app-icon.sh
+# The app's icon from assets/app/icon.svg (Chrome draws it): 400 px (LG's store size), and the package's icon.png 80 x 80 and
+# largeIcon.png 130 x 130 (webOS: the two are the same picture in two sizes). Run: sh scripts/gen-app-icon.sh
+# CHROME: the browser's program, where it is not the Mac's.
 set -e
 cd "$(dirname "$0")/.."
+CHROME=${CHROME:-/Applications/Google Chrome.app/Contents/MacOS/Google Chrome}
 T=$(mktemp -d)
-printf '<html><body style="margin:0">%s</body></html>' "$(cat assets/app/icon.svg)" > "$T/icon.html"
-"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --disable-gpu --hide-scrollbars --window-size=400,400 \
-	--screenshot="$PWD/assets/app/icon-400.png" "file://$T/icon.html" >/dev/null 2>&1
-sips -z 130 130 assets/app/icon-400.png --out assets/app/largeIcon.png >/dev/null
-sips -z 80 80 assets/app/icon-400.png --out assets/app/icon.png >/dev/null
+cp fonts/inter-600.ttf "$T/"
+draw () {   # size file
+	printf '<html><style>@font-face{font-family:Inter;font-weight:600;src:url(inter-600.ttf)}body{margin:0}svg{display:block;width:%spx;height:%spx}</style><body>%s</body></html>' "$1" "$1" "$(cat assets/app/icon.svg)" > "$T/icon.html"
+	"$CHROME" --headless --disable-gpu --allow-file-access-from-files --hide-scrollbars --window-size="$1,$1" --screenshot="$PWD/assets/app/$2" "file://$T/icon.html" >/dev/null 2>&1
+}
+draw 400 icon-400.png
+draw 130 largeIcon.png
+draw 80 icon.png
 rm -r "$T"
 echo "assets/app: icon-400.png largeIcon.png icon.png"

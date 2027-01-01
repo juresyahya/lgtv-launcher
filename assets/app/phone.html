@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0e1228">
-<title>Simple LG launcher</title>
+<title>JuresTV</title>
 <link rel="icon" href="data:,">
 <!-- The phone's page (src/data/phone.h). It is Settings of the TV on a phone, and takes its measures and colours from their code, at
      about half the size: the list of sections, the rows, switches and buttons from src/ui/settings.cpp (draw_nav, draw_options, draw),
@@ -842,7 +842,7 @@ wide.addEventListener('change', draw);
 addEventListener('resize', () => { if (picked && !dragging) eye(); });          // the lifted tile is elsewhere then
 $('#closed h1').textContent = T.closed;
 $('#closed p').textContent = T.closedHow;
-document.title = T.settings + ' · Simple LG launcher';
+document.title = T.settings + ' · JuresTV';
 (async function poll () {
 	if (!document.hidden && !dragging) await refresh();
 	setTimeout(poll, $('#closed').hidden ? 2500 : 1500);
