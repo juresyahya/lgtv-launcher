@@ -49,6 +49,9 @@ int clock_height (const ClockShape &c, bool narrow);
 int weather_height (int detail, int card_size);
 BoardLayout board_layout (const Cards &on, int top);
 
+/** A place w x h at x, y with no card on it or nearer than `gap` (the launcher's mark in the corner gives way to the cards). */
+bool clear_of_cards (const BoardLayout &l, int x, int y, int w, int h, int gap);
+
 int column_at (const BoardLayout &l, int x);
 std::optional<CardId> entry_card (const BoardLayout &l, int index);
 std::optional<CardId> beside_card (const BoardLayout &l, CardId id, int step);

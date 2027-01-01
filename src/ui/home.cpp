@@ -31,6 +31,10 @@ const float VIEW_PAD_TOP = 230, VIEW_PAD_SIDE = 140, VIEW_PAD_BOTTOM = 130;    /
 const int LANE_ROOM = 84;
 const float LANE_H = 38, LANE_BELOW = 23;
 const double LANE_MS = 450;
+// the launcher's mark in the top right corner: muted white, its shadow keeping it in sight on a bright picture
+const float MARK = 28, MARK_RIGHT = 1880, MARK_TOP = 48, MARK_OPACITY = 0.6f;
+const int MARK_GAP = 20;                // never nearer to a card
+const std::string MARK_NAME = "JuresTV";
 }  // namespace
 
 int Home::tile_size () const { return (int)std::lround(layout::TILE_SIZE * cfg_.iconScale / 100.0); }
@@ -1044,7 +1048,35 @@ void Home::draw_board (double now, const std::tm &clock) {
 			if (!(drawn_live_ & (1 << card_index(c.id)))) draw_board_card(c, now, clock, false);      // the live ones: draw_live
 }
 
+void Home::draw_mark (double now) {
+	float show = 1 - (float)arrange_fade_.at(now);      // out of the way while the widgets are arranged
+	if (show <= 0.01f) return;
+	TextStyle st{Face::inter, 24, 600, -0.3f};
+	const TextLine &l = text::line(MARK_NAME, st);
+	const float NAME_GAP = 9;
+	float right = MARK_RIGHT + shift_x_, y = MARK_TOP + shift_y_, w = MARK + NAME_GAP + l.w;
+	// the house alone where the name has no room, nothing where that has none either
+	bool name = clear_of_cards(board_, (int)(right - w), (int)y, (int)std::ceil(w), (int)MARK, MARK_GAP);
+	if (!name) {
+		w = MARK;
+		if (!clear_of_cards(board_, (int)(right - w), (int)y, (int)w, (int)MARK, MARK_GAP)) return;
+	}
+	float x = std::round(right - w);
+	gfx::set_alpha(show);
+	// the picture has room round the house for its shadow: 72 of its 112 units are the house (scripts/gen-app-icon.sh)
+	const float BOX = MARK * 112 / 72;
+	if (TexturePtr g = icons::get(join_path(package_dir(), "glyphs/jurestv.png"), (int)std::ceil(BOX)))
+		gfx::image(*g, {x - (BOX - MARK) / 2, y - (BOX - MARK) / 2, BOX, BOX}, MARK_OPACITY);
+	if (name) {
+		float tx = x + MARK + NAME_GAP, ty = std::round(y + MARK / 2 - (l.ink_top + l.ink_bottom) / 2.f);
+		text::draw_shadow(MARK_NAME, st, tx, ty, 1, 8, {0, 0, 0, 0.4f});
+		text::draw(MARK_NAME, st, tx, ty, {1, 1, 1, MARK_OPACITY});
+	}
+	gfx::set_alpha(1);
+}
+
 void Home::draw_live (double now, const std::tm &clock) {
+	draw_mark(now);
 	// the chosen one of the edit mode last, over the others
 	bool arranged = arrange_fade_.at(now) > 0;
 	for (bool top : {false, true})

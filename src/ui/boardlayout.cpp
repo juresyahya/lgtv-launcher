@@ -121,6 +121,13 @@ BoardLayout board_layout (const Cards &on, int top) {
 	return out;
 }
 
+bool clear_of_cards (const BoardLayout &l, int x, int y, int w, int h, int gap) {
+	for (auto &col : l.columns)
+		for (auto &c : col.cards)
+			if (x < c.x + c.w + gap && c.x < x + w + gap && y < c.y + c.h + gap && c.y < y + h + gap) return false;
+	return true;
+}
+
 int column_at (const BoardLayout &l, int x) {
 	int best = -1;
 	long distance = LONG_MAX;

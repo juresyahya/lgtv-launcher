@@ -173,6 +173,10 @@ static void boardlayout () {
 	ClockShape clock{160, true, 100, false};
 	auto on = [&] (bool w, bool c, bool n, bool q) { Cards x; x.weather = w; x.calendar = c; x.news = n; x.quote = q; x.clock = clock; return x; };
 	auto l = board_layout(on(true, true, false, false), 40);
+	eq(clear_of_cards(l, 1750, 48, 130, 26, 20), true, "two columns: the mark and its name fit in the corner");
+	eq(clear_of_cards(board_layout(on(true, true, true, false), 40), 1750, 48, 130, 26, 20), false, "three columns: the name would be on a card");
+	eq(clear_of_cards(board_layout(on(true, true, true, false), 40), 1864, 48, 26, 26, 20), true, "three columns: the house alone fits");
+	eq(clear_of_cards(l, 1739, 48, 130, 26, 20), false, "nearer than the gap is not clear");
 	eq(R(l, CardId::clock), std::vector<int>{200, 40, 880, 200}, "two columns: the clock");
 	eq(R(l, CardId::weather), std::vector<int>{200, 280, 880, 440}, "two columns: the weather");
 	eq(R(l, CardId::calendar), std::vector<int>{1120, 40, 600, 680}, "two columns: the calendar");

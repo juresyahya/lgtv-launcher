@@ -199,6 +199,8 @@ private:
 	float row_base (int r) const;     // row_top without the room for the line
 	float lane_px () const { return (float)std::round(lane_drop_.at(now_ms())); }
 	void draw_lane (double now);
+	/** The launcher's mark (the house and the name) in the top right corner, where no card needs the place. */
+	void draw_mark (double now);
 	std::string lane_alert_, lane_notice_, lane_note_;     // what the line says (kept while it fades out)
 	bool lifting_ = false, lift_trash_ = false, lift_close_ = false;
 	int lift_btn_ = -1;          // -1: on the tile; other values: the buttons over it
